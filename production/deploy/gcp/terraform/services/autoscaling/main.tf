@@ -57,18 +57,18 @@ resource "google_compute_instance_template" "frontends" {
     service     = var.frontend_service_name
   }
   scheduling {
-    automatic_restart   = true
+    automatic_restart   = false
     on_host_maintenance = "TERMINATE"
     provisioning_model  = "STANDARD"
   }
   shielded_instance_config {
-    enable_integrity_monitoring = true
     enable_secure_boot          = true
     enable_vtpm                 = true
+    enable_integrity_monitoring = false
   }
   confidential_instance_config {
     # confidential_instance_type introduced in terraform-provider-google 5.36.0
-    # confidential_instance_type  = "SEV"
+    confidential_instance_type  = "SEV_SNP"
     enable_confidential_compute = true
   }
 
@@ -215,18 +215,18 @@ resource "google_compute_instance_template" "backends" {
     service     = var.backend_service_name
   }
   scheduling {
-    automatic_restart   = true
+    automatic_restart   = false
     on_host_maintenance = "TERMINATE"
     provisioning_model  = "STANDARD"
   }
   shielded_instance_config {
-    enable_integrity_monitoring = true
     enable_secure_boot          = true
     enable_vtpm                 = true
+    enable_integrity_monitoring = false
   }
   confidential_instance_config {
     # confidential_instance_type introduced in terraform-provider-google 5.36.0
-    # confidential_instance_type  = "SEV"
+    confidential_instance_type  = "SEV_SNP"
     enable_confidential_compute = true
   }
 
